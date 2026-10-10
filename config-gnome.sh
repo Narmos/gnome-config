@@ -264,6 +264,10 @@ gsettings set org.gtk.gtk4.Settings.FileChooser sort-directories-first true && \
 gsettings set org.gtk.Settings.FileChooser sort-directories-first true
 check_cmd
 
+echo -n " ↳ Ajuster le zoom des icônes "
+gsettings set org.gnome.nautilus.icon-view default-zoom-level 'small-plus'
+check_cmd
+
 echo -n " ↳ Configurer le double clic pour ouvrir les éléments "
 gsettings set org.gnome.nautilus.preferences click-policy 'double'
 check_cmd
@@ -279,7 +283,7 @@ gsettings set org.gnome.Ptyxis restore-window-size false
 check_cmd
 
 echo -n " ↳ Configurer la taille de la fenêtre "
-gsettings set org.gnome.Ptyxis default-columns 90 && \
+gsettings set org.gnome.Ptyxis default-columns 110 && \
 gsettings set org.gnome.Ptyxis default-rows 32
 check_cmd
 
