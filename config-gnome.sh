@@ -70,17 +70,9 @@ echo
 ## Debian
 if [[ ${OSR_ID} == "debian" ]]; then
 	echo "Debian"
-	# rien pour l'instant
-	echo
-fi
 
-## Fedora
-if [[ ${OSR_ID} == "fedora" || ${OSR_ID} == "fedora-asahi-remix" ]]; then
-	echo "Fedora"
-
-	echo -n " ↳ Personnaliser le logo Fedora (filigrane sur fond d'écran) "
-	gsettings set org.fedorahosted.background-logo-extension logo-always-visible true && \
-	gsettings set org.fedorahosted.background-logo-extension logo-opacity 222
+	echo -n " ↳ Améliorer l'affichage en haute résolution des anciennes apps "
+	gsettings set org.gnome.mutter experimental-features "['scale-monitor-framebuffer']"
 	check_cmd
 
 	echo
@@ -98,8 +90,24 @@ if [[ ${OSR_ID} == "ubuntu" ]]; then
 	gsettings set org.gnome.shell.extensions.ding start-corner 'top-right'
 	check_cmd
 
+	echo -n " ↳ Améliorer l'affichage en haute résolution des anciennes apps  "
+	gsettings set org.gnome.mutter.wayland xwayland-scaling-factor 1.0
+	check_cmd
+
 	echo -n " ↳ Désactiver le son de démarrage "
 	gsettings set org.gnome.shell.ubuntu startup-sound ''
+	check_cmd
+
+	echo
+fi
+
+## Fedora
+if [[ ${OSR_ID} == "fedora" || ${OSR_ID} == "fedora-asahi-remix" ]]; then
+	echo "Fedora"
+
+	echo -n " ↳ Personnaliser le logo Fedora (filigrane sur fond d'écran) "
+	gsettings set org.fedorahosted.background-logo-extension logo-always-visible true && \
+	gsettings set org.fedorahosted.background-logo-extension logo-opacity 222
 	check_cmd
 
 	echo
@@ -108,11 +116,7 @@ fi
 ## Lenovo ThinkPad X9-15 gen 1
 if [[ "$HARDWARE_MODEL" == "ThinkPad X9-15 Gen 1" ]]; then
 	echo "Lenovo ThinkPad X9-15 gen 1"
-
-	echo -n " ↳ Désactiver le Built-in Scaling for Legacy Apps "
-	gsettings set org.gnome.mutter.wayland xwayland-scaling-factor 1.0
-	check_cmd
-
+	# rien pour l'instant
 	echo
 fi
 
