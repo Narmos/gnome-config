@@ -296,7 +296,7 @@ echo
 ## Activation / désactivation des extensions
 if [[ ${OSR_ID} == "ubuntu" ]]; then
 	echo "Désactivation des extensions préinstallées"
-	ubuntu_extensions_disable=("ding@rastersoft.com" "snapd-search-provider@canonical.com" "web-search-provider@ubuntu.com")
+	ubuntu_extensions_disable=("ding@rastersoft.com" "myna-shell@canonical.com" "snapd-search-provider@canonical.com" "web-search-provider@ubuntu.com")
 	for extension in ${ubuntu_extensions_disable[@]}; do
 		echo -n " ↳ Désactiver l'extension $extension "
 		gnome-extensions disable $extension
