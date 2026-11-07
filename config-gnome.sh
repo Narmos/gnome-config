@@ -217,8 +217,12 @@ echo
 ## Configuration de GNOME Software
 echo "GNOME Software"
 
-echo -n " ↳ Désactiver le téléchargement/l'installation automatique des mises à jour "
+echo -n " ↳ Désactiver les mises à jour automatiques "
 gsettings set org.gnome.software download-updates false
+check_cmd
+
+echo -n " ↳ Désactiver les notifications de mise à jour automatique "
+gsettings set org.gnome.software download-updates-notify false
 check_cmd
 
 echo -n " ↳ Afficher les applications propriétaires "
