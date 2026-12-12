@@ -106,8 +106,8 @@ if [[ ${OSR_ID} == "fedora" || ${OSR_ID} == "fedora-asahi-remix" ]]; then
 	echo "Fedora"
 
 	echo -n " ↳ Personnaliser le logo Fedora (filigrane sur fond d'écran) "
-	gsettings set org.fedorahosted.background-logo-extension logo-always-visible true && \
-	gsettings set org.fedorahosted.background-logo-extension logo-opacity 222
+	gsettings set org.gnome.shell.extensions.background-logo logo-always-visible true && \
+	gsettings set org.gnome.shell.extensions.background-logo logo-opacity 222
 	check_cmd
 
 	echo
