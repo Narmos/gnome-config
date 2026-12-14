@@ -17,17 +17,17 @@ HARDWARE_MODEL=$(hostnamectl | sed -n 's/^ *Hardware Model: //p')
 
 # Informations sur la distribution
 if [[ -e "/etc/os-release" ]]; then
-	OS_RELEASE="/etc/os-release"
-	# Lit le fichier contenant des variables et les défini dans le script préfixées de OSR_
-	eval "$(sed 's/^/OSR_/' "${OS_RELEASE}")"
-	echo
-	echo -e "${TXT_BOLD}Distribution :${TXT_RESET} ${OSR_PRETTY_NAME:-Inconnue}"
-	echo
+    OS_RELEASE="/etc/os-release"
+    # Lit le fichier contenant des variables et les défini dans le script préfixées de OSR_
+    eval "$(sed 's/^/OSR_/' "${OS_RELEASE}")"
+    echo
+    echo -e "${TXT_BOLD}Distribution :${TXT_RESET} ${OSR_PRETTY_NAME:-Inconnue}"
+    echo
 else
-	echo
-	echo -e "${TXT_RED}${TXT_BOLD}ERREUR⤳${TXT_RESET} Impossible de récupérer les informations sur la distribution utilisée !"
-	echo
-	exit 1
+    echo
+    echo -e "${TXT_RED}${TXT_BOLD}ERREUR⤳${TXT_RESET} Impossible de récupérer les informations sur la distribution utilisée !"
+    echo
+    exit 1
 fi
 
 #####################
@@ -39,11 +39,11 @@ fi
 #################
 
 check_cmd() {
-	if [[ $? -eq 0 ]]; then
-		echo -e "${TXT_GREEN}✔${TXT_RESET}"
-	else
-		echo -e "${TXT_RED}✖${TXT_RESET}"
-	fi
+    if [[ $? -eq 0 ]]; then
+        echo -e "${TXT_GREEN}✔${TXT_RESET}"
+    else
+        echo -e "${TXT_RED}✖${TXT_RESET}"
+    fi
 }
 
 #####################
@@ -58,9 +58,9 @@ check_cmd() {
 
 ## Si bien non root
 if [[ "$EUID" -eq 0 ]]; then
-	echo -e "${TXT_RED}${TXT_BOLD}ERREUR⤳${TXT_RESET} Ce script doit être lancé sans les privilèges root (su - ou sudo) !"
-	echo
-	exit 1
+    echo -e "${TXT_RED}${TXT_BOLD}ERREUR⤳${TXT_RESET} Ce script doit être lancé sans les privilèges root (su - ou sudo) !"
+    echo
+    exit 1
 fi
 
 ### CONFIGURATION SPÉCIFIQUE DE GNOME
@@ -69,55 +69,55 @@ echo
 
 ## Debian
 if [[ ${OSR_ID} == "debian" ]]; then
-	echo "Debian"
+    echo "Debian"
 
-	echo -n " ↳ Améliorer l'affichage en haute résolution des anciennes apps "
-	gsettings set org.gnome.mutter experimental-features "['scale-monitor-framebuffer']"
-	check_cmd
+    echo -n " ↳ Améliorer l'affichage en haute résolution des anciennes apps "
+    gsettings set org.gnome.mutter experimental-features "['scale-monitor-framebuffer']"
+    check_cmd
 
-	echo
+    echo
 fi
 
 ## Ubuntu
 if [[ ${OSR_ID} == "ubuntu" ]]; then
-	echo "Ubuntu"
+    echo "Ubuntu"
 
-	echo -n " ↳ Masquer le dossier personnel sur le bureau "
-	gsettings set org.gnome.shell.extensions.ding show-home false
-	check_cmd
+    echo -n " ↳ Masquer le dossier personnel sur le bureau "
+    gsettings set org.gnome.shell.extensions.ding show-home false
+    check_cmd
 
-	echo -n " ↳ Position des nouvelles icônes sur le bureau : en haut à droite "
-	gsettings set org.gnome.shell.extensions.ding start-corner 'top-right'
-	check_cmd
+    echo -n " ↳ Position des nouvelles icônes sur le bureau : en haut à droite "
+    gsettings set org.gnome.shell.extensions.ding start-corner 'top-right'
+    check_cmd
 
-	echo -n " ↳ Améliorer l'affichage en haute résolution des anciennes apps  "
-	gsettings set org.gnome.mutter.wayland xwayland-scaling-factor 1.0
-	check_cmd
+    echo -n " ↳ Améliorer l'affichage en haute résolution des anciennes apps  "
+    gsettings set org.gnome.mutter.wayland xwayland-scaling-factor 1.0
+    check_cmd
 
-	echo -n " ↳ Désactiver le son de démarrage "
-	gsettings set org.gnome.shell.ubuntu startup-sound ''
-	check_cmd
+    echo -n " ↳ Désactiver le son de démarrage "
+    gsettings set org.gnome.shell.ubuntu startup-sound ''
+    check_cmd
 
-	echo
+    echo
 fi
 
 ## Fedora
 if [[ ${OSR_ID} == "fedora" || ${OSR_ID} == "fedora-asahi-remix" ]]; then
-	echo "Fedora"
+    echo "Fedora"
 
-	echo -n " ↳ Personnaliser le logo Fedora (filigrane sur fond d'écran) "
-	gsettings set org.gnome.shell.extensions.background-logo logo-always-visible true && \
-	gsettings set org.gnome.shell.extensions.background-logo logo-opacity 222
-	check_cmd
+    echo -n " ↳ Personnaliser le logo Fedora (filigrane sur fond d'écran) "
+    gsettings set org.gnome.shell.extensions.background-logo logo-always-visible true && \
+    gsettings set org.gnome.shell.extensions.background-logo logo-opacity 222
+    check_cmd
 
-	echo
+    echo
 fi
 
 ## Lenovo ThinkPad X9-15 gen 1
 if [[ "$HARDWARE_MODEL" == "ThinkPad X9-15 Gen 1" ]]; then
-	echo "Lenovo ThinkPad X9-15 gen 1"
-	# rien pour l'instant
-	echo
+    echo "Lenovo ThinkPad X9-15 gen 1"
+    # rien pour l'instant
+    echo
 fi
 
 ### CONFIGURATION GLOBALE DE GNOME
@@ -299,35 +299,35 @@ echo
 
 ## Activation / désactivation des extensions
 if [[ ${OSR_ID} == "ubuntu" ]]; then
-	echo "Désactivation des extensions préinstallées"
-	ubuntu_extensions_disable=("ding@rastersoft.com" "myna-shell@canonical.com" "snapd-search-provider@canonical.com" "web-search-provider@ubuntu.com")
-	for extension in ${ubuntu_extensions_disable[@]}; do
-		echo -n " ↳ Désactiver l'extension $extension "
-		gnome-extensions disable $extension
-		check_cmd
-	done
+    echo "Désactivation des extensions préinstallées"
+    ubuntu_extensions_disable=("ding@rastersoft.com" "myna-shell@canonical.com" "snapd-search-provider@canonical.com" "web-search-provider@ubuntu.com")
+    for extension in ${ubuntu_extensions_disable[@]}; do
+        echo -n " ↳ Désactiver l'extension $extension "
+        gnome-extensions disable $extension
+        check_cmd
+    done
 elif [[ ${OSR_ID} == "debian" ]]; then
-	echo "Activation des extensions installées"
-	if [[ -z "$(gnome-extensions list --disabled)" ]]; then
-		echo -n " ↳ Il n'y a aucune extension installée à activer"
-	else
-		echo -n " ↳ Autoriser les extensions "
-		gsettings set org.gnome.shell disable-user-extensions false
-		check_cmd
-		for extension in $(gnome-extensions list --disabled); do
-			echo -n " ↳ Activer l'extension $extension "
-			gnome-extensions enable $extension
-			check_cmd
-		done
-	fi
+    echo "Activation des extensions installées"
+    if [[ -z "$(gnome-extensions list --disabled)" ]]; then
+        echo -n " ↳ Il n'y a aucune extension installée à activer"
+    else
+        echo -n " ↳ Autoriser les extensions "
+        gsettings set org.gnome.shell disable-user-extensions false
+        check_cmd
+        for extension in $(gnome-extensions list --disabled); do
+            echo -n " ↳ Activer l'extension $extension "
+            gnome-extensions enable $extension
+            check_cmd
+        done
+    fi
 elif [[ ${OSR_ID} == "fedora" || ${OSR_ID} == "fedora-asahi-remix" ]]; then
-	echo "Activation des extensions installées"
-	fedora_extensions_enable=("appindicatorsupport@rgcjonas.gmail.com" "dash-to-dock@micxgx.gmail.com")
-	for extension in ${fedora_extensions_enable[@]}; do
-		echo -n " ↳ Activer l'extension $extension "
-		gnome-extensions enable $extension
-		check_cmd
-	done
+    echo "Activation des extensions installées"
+    fedora_extensions_enable=("appindicatorsupport@rgcjonas.gmail.com" "dash-to-dock@micxgx.gmail.com")
+    for extension in ${fedora_extensions_enable[@]}; do
+        echo -n " ↳ Activer l'extension $extension "
+        gnome-extensions enable $extension
+        check_cmd
+    done
 fi
 echo
 
@@ -336,27 +336,27 @@ echo "Configuration des extensions installées"
 
 # Le dock Ubuntu est basé sur Dash to Dock avec les mêmes paramètres gsettings mais un identifiant différent !
 if gnome-extensions info dash-to-dock@micxgx.gmail.com > /dev/null 2>&1 || gnome-extensions info ubuntu-dock@ubuntu.com > /dev/null 2>&1; then
-	echo -n " ↳ Personnaliser l'extension Dash to Dock/Ubuntu Dock "
-	gsettings set org.gnome.shell.extensions.dash-to-dock animation-time 0.05 && \
-	gsettings set org.gnome.shell.extensions.dash-to-dock background-color 'rgb(34,34,38)' && \
-	gsettings set org.gnome.shell.extensions.dash-to-dock background-opacity 0.9 && \
-	gsettings set org.gnome.shell.extensions.dash-to-dock click-action 'minimize' && \
-	gsettings set org.gnome.shell.extensions.dash-to-dock custom-background-color true && \
-	gsettings set org.gnome.shell.extensions.dash-to-dock custom-theme-shrink false && \
-	gsettings set org.gnome.shell.extensions.dash-to-dock disable-overview-on-startup true && \
-	gsettings set org.gnome.shell.extensions.dash-to-dock dock-fixed false && \
-	gsettings set org.gnome.shell.extensions.dash-to-dock dock-position 'BOTTOM' && \
-	gsettings set org.gnome.shell.extensions.dash-to-dock extend-height false && \
-	gsettings set org.gnome.shell.extensions.dash-to-dock hide-delay 0.1 && \
-	gsettings set org.gnome.shell.extensions.dash-to-dock multi-monitor true && \
-	gsettings set org.gnome.shell.extensions.dash-to-dock pressure-threshold 50 && \
-	gsettings set org.gnome.shell.extensions.dash-to-dock running-indicator-dominant-color true && \
-	gsettings set org.gnome.shell.extensions.dash-to-dock running-indicator-style 'DOTS' && \
-	gsettings set org.gnome.shell.extensions.dash-to-dock scroll-action 'cycle-windows' && \
-	gsettings set org.gnome.shell.extensions.dash-to-dock show-apps-at-top true && \
-	gsettings set org.gnome.shell.extensions.dash-to-dock show-mounts false && \
-	gsettings set org.gnome.shell.extensions.dash-to-dock transparency-mode 'FIXED'
-	check_cmd
+    echo -n " ↳ Personnaliser l'extension Dash to Dock/Ubuntu Dock "
+    gsettings set org.gnome.shell.extensions.dash-to-dock animation-time 0.05 && \
+    gsettings set org.gnome.shell.extensions.dash-to-dock background-color 'rgb(34,34,38)' && \
+    gsettings set org.gnome.shell.extensions.dash-to-dock background-opacity 0.9 && \
+    gsettings set org.gnome.shell.extensions.dash-to-dock click-action 'minimize' && \
+    gsettings set org.gnome.shell.extensions.dash-to-dock custom-background-color true && \
+    gsettings set org.gnome.shell.extensions.dash-to-dock custom-theme-shrink false && \
+    gsettings set org.gnome.shell.extensions.dash-to-dock disable-overview-on-startup true && \
+    gsettings set org.gnome.shell.extensions.dash-to-dock dock-fixed false && \
+    gsettings set org.gnome.shell.extensions.dash-to-dock dock-position 'BOTTOM' && \
+    gsettings set org.gnome.shell.extensions.dash-to-dock extend-height false && \
+    gsettings set org.gnome.shell.extensions.dash-to-dock hide-delay 0.1 && \
+    gsettings set org.gnome.shell.extensions.dash-to-dock multi-monitor true && \
+    gsettings set org.gnome.shell.extensions.dash-to-dock pressure-threshold 50 && \
+    gsettings set org.gnome.shell.extensions.dash-to-dock running-indicator-dominant-color true && \
+    gsettings set org.gnome.shell.extensions.dash-to-dock running-indicator-style 'DOTS' && \
+    gsettings set org.gnome.shell.extensions.dash-to-dock scroll-action 'cycle-windows' && \
+    gsettings set org.gnome.shell.extensions.dash-to-dock show-apps-at-top true && \
+    gsettings set org.gnome.shell.extensions.dash-to-dock show-mounts false && \
+    gsettings set org.gnome.shell.extensions.dash-to-dock transparency-mode 'FIXED'
+    check_cmd
 fi
 
 echo
