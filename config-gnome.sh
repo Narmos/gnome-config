@@ -322,7 +322,7 @@ elif [[ ${OSR_ID} == "debian" ]]; then
     fi
 elif [[ ${OSR_ID} == "fedora" || ${OSR_ID} == "fedora-asahi-remix" ]]; then
     echo "Activation des extensions installées"
-    fedora_extensions_enable=("appindicatorsupport@rgcjonas.gmail.com" "dash-to-dock@micxgx.gmail.com")
+    fedora_extensions_enable=("appindicatorsupport@rgcjonas.gmail.com" "caffeine@patapon.info" "dash-to-dock@micxgx.gmail.com")
     for extension in ${fedora_extensions_enable[@]}; do
         echo -n " ↳ Activer l'extension $extension "
         gnome-extensions enable $extension
